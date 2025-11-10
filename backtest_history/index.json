@@ -1,0 +1,849 @@
+{
+  "version": "1.0",
+  "histories": [
+    {
+      "id": "25f9e62a-a0dd-401e-82c9-8e031b693107",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "RSI策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "RSI策略",
+      "strategy_md5": "54a87f192572a328d7ff81496eedd59b",
+      "metrics_summary": {
+        "total_return": 0.22812464104390062,
+        "夏普比率": 0.76,
+        "最大回撤": -0.1015
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\25f9e62a-a0dd-401e-82c9-8e031b693107.json"
+    },
+    {
+      "id": "2a571f5d-436e-4bc0-a7fb-af594a9b24c0",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "MACD策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "MACD策略",
+      "strategy_md5": "20bf240adf2a4825d6dfef0ef6b3dc35",
+      "metrics_summary": {
+        "total_return": 0.17034028189320174,
+        "夏普比率": 0.51,
+        "最大回撤": -0.1155
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\2a571f5d-436e-4bc0-a7fb-af594a9b24c0.json"
+    },
+    {
+      "id": "dffe5b6a-f9ec-47e0-b3fb-773ee81ae403",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\dffe5b6a-f9ec-47e0-b3fb-773ee81ae403.json"
+    },
+    {
+      "id": "a7062b56-9bfc-4202-b969-2617ff6900a9",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "RSI策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "RSI策略",
+      "strategy_md5": "54a87f192572a328d7ff81496eedd59b",
+      "metrics_summary": {
+        "total_return": 0.09475859206950045,
+        "夏普比率": 0.26,
+        "最大回撤": -0.09359999999999999
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\a7062b56-9bfc-4202-b969-2617ff6900a9.json"
+    },
+    {
+      "id": "0ce4967d-e9dc-49ca-8289-3402f1c8f07b",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "MACD策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "MACD策略",
+      "strategy_md5": "20bf240adf2a4825d6dfef0ef6b3dc35",
+      "metrics_summary": {
+        "total_return": 0.14775894692900124,
+        "夏普比率": 0.46,
+        "最大回撤": -0.0956
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\0ce4967d-e9dc-49ca-8289-3402f1c8f07b.json"
+    },
+    {
+      "id": "628d338d-453d-40ab-bff5-c14dd8aad8c3",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\628d338d-453d-40ab-bff5-c14dd8aad8c3.json"
+    },
+    {
+      "id": "a7579fa9-90e7-4bfe-896d-4c4ca61df286",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "RSI策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "RSI策略",
+      "strategy_md5": "54a87f192572a328d7ff81496eedd59b",
+      "metrics_summary": {
+        "total_return": 0.1931754906289003,
+        "夏普比率": 0.67,
+        "最大回撤": -0.0962
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\a7579fa9-90e7-4bfe-896d-4c4ca61df286.json"
+    },
+    {
+      "id": "1c3119a6-920c-47a8-99c5-87de0cf2e35b",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "MACD策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "MACD策略",
+      "strategy_md5": "20bf240adf2a4825d6dfef0ef6b3dc35",
+      "metrics_summary": {
+        "total_return": 0.12007262017500252,
+        "夏普比率": 0.35,
+        "最大回撤": -0.09699999999999999
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\1c3119a6-920c-47a8-99c5-87de0cf2e35b.json"
+    },
+    {
+      "id": "aceea2c3-ad40-4274-ab4c-8425aaf3ead9",
+      "created_at": "2025-11-10 16:26:21",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\aceea2c3-ad40-4274-ab4c-8425aaf3ead9.json"
+    },
+    {
+      "id": "fbbd5110-f700-46f5-90a4-e62da9733321",
+      "created_at": "2025-11-10 16:26:15",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\fbbd5110-f700-46f5-90a4-e62da9733321.json"
+    },
+    {
+      "id": "bb9666f2-4ad4-40cd-b9f4-2eb4322bff69",
+      "created_at": "2025-11-10 16:26:15",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\bb9666f2-4ad4-40cd-b9f4-2eb4322bff69.json"
+    },
+    {
+      "id": "5f708b99-a26c-46c0-9851-ce33c8dda834",
+      "created_at": "2025-11-10 16:26:15",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\5f708b99-a26c-46c0-9851-ce33c8dda834.json"
+    },
+    {
+      "id": "a4f2cea9-4b59-4342-a867-e8ed97ba851e",
+      "created_at": "2025-11-10 16:25:13",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\a4f2cea9-4b59-4342-a867-e8ed97ba851e.json"
+    },
+    {
+      "id": "a94a9c00-ad63-4719-8969-c2d38d399558",
+      "created_at": "2025-11-10 16:25:13",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\a94a9c00-ad63-4719-8969-c2d38d399558.json"
+    },
+    {
+      "id": "5cc1a3c5-c684-46e8-b5b1-db56a1a45f66",
+      "created_at": "2025-11-10 16:25:13",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\5cc1a3c5-c684-46e8-b5b1-db56a1a45f66.json"
+    },
+    {
+      "id": "ba0cf774-3f28-44cc-af00-63564f46053b",
+      "created_at": "2025-11-10 14:52:34",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.30944246575080075,
+        "夏普比率": 1.06,
+        "最大回撤": -0.08349999999999999
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\ba0cf774-3f28-44cc-af00-63564f46053b.json"
+    },
+    {
+      "id": "418523b0-1b93-4743-8ffb-1954c75cacba",
+      "created_at": "2025-11-10 14:52:34",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.30944246575080075,
+        "夏普比率": 1.06,
+        "最大回撤": -0.08349999999999999
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\418523b0-1b93-4743-8ffb-1954c75cacba.json"
+    },
+    {
+      "id": "8ac427e1-ac39-443d-8a49-a148bc92e0d3",
+      "created_at": "2025-11-10 14:52:32",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\8ac427e1-ac39-443d-8a49-a148bc92e0d3.json"
+    },
+    {
+      "id": "7effa48e-d960-472e-8d4e-b36d3ae43138",
+      "created_at": "2025-11-10 14:52:30",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\7effa48e-d960-472e-8d4e-b36d3ae43138.json"
+    },
+    {
+      "id": "e2da4a3e-f7cf-4877-8758-83cd8c15ad52",
+      "created_at": "2025-11-10 14:51:28",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "4e2aa17717e88e45ae61f3a8798c0535",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\e2da4a3e-f7cf-4877-8758-83cd8c15ad52.json"
+    },
+    {
+      "id": "10e4faa6-cef3-47f6-9a0f-face5320c111",
+      "created_at": "2025-11-10 14:46:46",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\10e4faa6-cef3-47f6-9a0f-face5320c111.json"
+    },
+    {
+      "id": "4046abbf-5bcf-4c03-a75c-eed311acb3b2",
+      "created_at": "2025-11-10 14:46:46",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\4046abbf-5bcf-4c03-a75c-eed311acb3b2.json"
+    },
+    {
+      "id": "824f41ec-b978-4de5-8243-d1cf2d97f83b",
+      "created_at": "2025-11-10 14:46:46",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\824f41ec-b978-4de5-8243-d1cf2d97f83b.json"
+    },
+    {
+      "id": "a07a8c4d-c055-43e8-bfbc-1838adca9a29",
+      "created_at": "2025-11-10 14:46:44",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\a07a8c4d-c055-43e8-bfbc-1838adca9a29.json"
+    },
+    {
+      "id": "2b336456-dcb2-4617-b392-116b14aac8c2",
+      "created_at": "2025-11-10 14:46:44",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\2b336456-dcb2-4617-b392-116b14aac8c2.json"
+    },
+    {
+      "id": "f1219637-91e7-499b-ab10-ad240ebd6432",
+      "created_at": "2025-11-10 14:46:44",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\f1219637-91e7-499b-ab10-ad240ebd6432.json"
+    },
+    {
+      "id": "b553d223-3e61-4f38-9c02-94b7457d7c60",
+      "created_at": "2025-11-10 14:46:42",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\b553d223-3e61-4f38-9c02-94b7457d7c60.json"
+    },
+    {
+      "id": "83587fd0-6a13-4376-84ce-aaf960f21239",
+      "created_at": "2025-11-10 14:46:42",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\83587fd0-6a13-4376-84ce-aaf960f21239.json"
+    },
+    {
+      "id": "07942716-49ac-4498-b1e7-0c3429e8dec4",
+      "created_at": "2025-11-10 14:46:42",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\07942716-49ac-4498-b1e7-0c3429e8dec4.json"
+    },
+    {
+      "id": "b61478f5-5c9e-4646-a8d6-b70abd61b05e",
+      "created_at": "2025-11-10 14:46:06",
+      "name": "动量轮动策略 - 上证指数, 上证50指数 等5个",
+      "backtest_type": "rotation",
+      "stocks": [
+        "000001.SH",
+        "000016.SH",
+        "000300.SH",
+        "000688.SH",
+        "000852.SH"
+      ],
+      "stock_names": [
+        "上证指数",
+        "上证50指数",
+        "沪深300指数",
+        "上证科创板50成份指数",
+        "中证1000指数"
+      ],
+      "strategy_name": "动量轮动策略",
+      "strategy_md5": "a53e257592c743e6dba02363f9bd1ba9",
+      "metrics_summary": {
+        "total_return": 0.2954676801147038,
+        "夏普比率": 0.75,
+        "最大回撤": -0.1505
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\b61478f5-5c9e-4646-a8d6-b70abd61b05e.json"
+    },
+    {
+      "id": "6dc0c642-5f39-4c92-b0a1-16158decfa0a",
+      "created_at": "2025-11-10 14:46:02",
+      "name": "双均线策略 - 沪深300指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000300.SH"
+      ],
+      "stock_names": [
+        "沪深300指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.17033420255180026,
+        "夏普比率": 0.5,
+        "最大回撤": -0.1487
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\6dc0c642-5f39-4c92-b0a1-16158decfa0a.json"
+    },
+    {
+      "id": "11201552-9016-4748-ba51-a4c50b9a1ca0",
+      "created_at": "2025-11-10 14:46:02",
+      "name": "双均线策略 - 上证50指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000016.SH"
+      ],
+      "stock_names": [
+        "上证50指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.14272758988910078,
+        "夏普比率": 0.43,
+        "最大回撤": -0.10640000000000001
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\11201552-9016-4748-ba51-a4c50b9a1ca0.json"
+    },
+    {
+      "id": "549879c9-a9cb-4798-9a38-fb6c036ff65b",
+      "created_at": "2025-11-10 14:46:02",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\549879c9-a9cb-4798-9a38-fb6c036ff65b.json"
+    },
+    {
+      "id": "7199e19f-b190-4f88-8450-c15110b7bf04",
+      "created_at": "2025-11-10 14:17:36",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\7199e19f-b190-4f88-8450-c15110b7bf04.json"
+    },
+    {
+      "id": "64c730c2-4ebd-4c12-8e69-f11c5aa429bc",
+      "created_at": "2025-11-10 14:17:36",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\64c730c2-4ebd-4c12-8e69-f11c5aa429bc.json"
+    },
+    {
+      "id": "40d71422-59c9-4129-bd40-a4d43fb775a3",
+      "created_at": "2025-11-10 14:17:35",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\40d71422-59c9-4129-bd40-a4d43fb775a3.json"
+    },
+    {
+      "id": "2ad977dc-827e-4bd7-8383-683bb63f8643",
+      "created_at": "2025-11-10 14:17:33",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\2ad977dc-827e-4bd7-8383-683bb63f8643.json"
+    },
+    {
+      "id": "d5ae0e16-3836-41d4-9a9b-34cf41b20358",
+      "created_at": "2025-11-10 14:17:11",
+      "name": "双均线策略 - 上证指数",
+      "backtest_type": "single",
+      "stocks": [
+        "000001.SH"
+      ],
+      "stock_names": [
+        "上证指数"
+      ],
+      "strategy_name": "双均线策略",
+      "strategy_md5": "e5db73264d96fa5e57e031d237a7c9d2",
+      "metrics_summary": {
+        "total_return": 0.35476290783590053,
+        "夏普比率": 1.22,
+        "最大回撤": -0.0837
+      },
+      "tags": [],
+      "notes": "",
+      "detail_file": "details\\d5ae0e16-3836-41d4-9a9b-34cf41b20358.json"
+    }
+  ]
+}
