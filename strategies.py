@@ -322,3 +322,11 @@ class RSRotationStrategy(RotationStrategy):
             '回看周期': self.lookback_period,
             '持仓数量': self.top_n
         }
+
+
+# 导入自定义策略
+try:
+    from strategies.trend_emotion_timing_strategy import TrendEmotionTimingStrategy
+except ImportError:
+    # 如果导入失败，说明依赖未安装或策略文件不存在
+    TrendEmotionTimingStrategy = None

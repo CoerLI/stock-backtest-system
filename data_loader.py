@@ -9,18 +9,42 @@ from typing import List, Tuple
 class DataLoader:
     """数据加载器"""
     
-    def __init__(self, data_dir: str = "index_data"):
+    def __init__(self, data_dir: str = "index_data", time_level: str = "day"):
         """
         初始化数据加载器
         
         Args:
             data_dir: 数据目录路径
+            time_level: 时间级别 (day, min60, min30, min15等)
         """
         self.data_dir = data_dir
+        self.time_level = time_level
+    
+    def get_available_time_levels(self) -> List[str]:
+        """
+        获取可用的时间级别
+        
+        Returns:
+            时间级别列表，如 ['day', 'min60', 'min30']
+        """
+        time_levels = set()
+        
+        if not os.path.exists(self.data_dir):
+            return []
+        
+        for file in os.listdir(self.data_dir):
+            if file.endswith('.csv'):
+                # 提取时间级别: 000300.SH_沪深300指数_day.csv -> day
+                parts = file.rsplit('_', 1)
+                if len(parts) == 2:
+                    time_level = parts[1].replace('.csv', '')
+                    time_levels.add(time_level)
+        
+        return sorted(list(time_levels))
     
     def get_available_stocks(self) -> List[Tuple[str, str]]:
         """
-        获取可用的股票列表
+        获取可用的股票列表（根据当前时间级别）
         
         Returns:
             [(股票代码, 股票名称), ...]
@@ -30,10 +54,12 @@ class DataLoader:
         if not os.path.exists(self.data_dir):
             return stocks
         
+        suffix = f'_{self.time_level}.csv'
+        
         for file in os.listdir(self.data_dir):
-            if file.endswith('.csv'):
+            if file.endswith(suffix):
                 # 解析文件名: 000300.SH_沪深300指数_day.csv
-                parts = file.replace('_day.csv', '').split('_')
+                parts = file.replace(suffix, '').split('_')
                 if len(parts) >= 2:
                     code = parts[0]
                     name = parts[1]
@@ -43,7 +69,7 @@ class DataLoader:
     
     def load_data(self, stock_code: str) -> pd.DataFrame:
         """
-        加载指定股票的数据
+        加载指定股票的数据（根据当前时间级别）
         
         Args:
             stock_code: 股票代码
@@ -53,13 +79,15 @@ class DataLoader:
         """
         # 查找对应的文件
         file_path = None
+        suffix = f'_{self.time_level}.csv'
+        
         for file in os.listdir(self.data_dir):
-            if file.startswith(stock_code) and file.endswith('.csv'):
+            if file.startswith(stock_code) and file.endswith(suffix):
                 file_path = os.path.join(self.data_dir, file)
                 break
         
         if file_path is None:
-            raise ValueError(f"未找到股票代码 {stock_code} 的数据文件")
+            raise ValueError(f"未找到股票代码 {stock_code} 的 {self.time_level} 级别数据文件")
         
         # 读取数据
         df = pd.read_csv(file_path)
@@ -67,24 +95,20 @@ class DataLoader:
         # 转换时间列
         if 'kline_time' in df.columns:
             df['kline_time'] = pd.to_datetime(df['kline_time'])
+            df.set_index('kline_time', inplace=True)
+        elif 'date' in df.columns:
+            df['date'] = pd.to_datetime(df['date'])
+            df.set_index('date', inplace=True)
         
-        # 按日期聚合数据（将分钟数据转换为日线数据）
-        df['date'] = df['kline_time'].dt.date
+        # 确保有必要的列
+        required_columns = ['open', 'high', 'low', 'close', 'volume']
+        for col in required_columns:
+            if col not in df.columns:
+                raise ValueError(f"数据文件缺少必要的列: {col}")
         
-        daily_data = df.groupby('date').agg({
-            'open': 'first',
-            'high': 'max',
-            'low': 'min',
-            'close': 'last',
-            'volume': 'sum',
-            'amount': 'sum'
-        }).reset_index()
+        df.sort_index(inplace=True)
         
-        daily_data['date'] = pd.to_datetime(daily_data['date'])
-        daily_data.set_index('date', inplace=True)
-        daily_data.sort_index(inplace=True)
-        
-        return daily_data
+        return df
     
     def load_data_by_date_range(self, stock_code: str, start_date: str, end_date: str) -> pd.DataFrame:
         """

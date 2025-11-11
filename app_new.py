@@ -3,6 +3,7 @@
 # """
 import streamlit as st
 import pandas as pd
+import numpy as np
 import sys
 import os
 
@@ -11,7 +12,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from data_loader import DataLoader
 from strategies import (
     DoubleMAStrategy, MACDStrategy, RSIStrategy,
-    MomentumRotationStrategy, RSRotationStrategy
+    MomentumRotationStrategy, RSRotationStrategy,
+    TrendEmotionTimingStrategy
 )
 from backtest_engine import BacktestEngine, PerformanceMetrics, RotationBacktestEngine
 from batch_backtest import run_batch_backtest, format_metrics_for_display
@@ -42,8 +44,11 @@ def page_single_backtest():
     # 配置区域
     st.subheader("回测配置")
     
-    # 加载数据
-    data_loader = DataLoader()
+    # 获取当前选择的时间级别
+    time_level = st.session_state.get('time_level', 'day')
+    
+    # 加载数据（根据时间级别）
+    data_loader = DataLoader(time_level=time_level)
     stocks = data_loader.get_available_stocks()
     
     if not stocks:
@@ -67,7 +72,8 @@ def page_single_backtest():
         strategy_map = {
             "双均线策略": DoubleMAStrategy,
             "MACD策略": MACDStrategy,
-            "RSI策略": RSIStrategy
+            "RSI策略": RSIStrategy,
+            "趋势-情绪-时机策略": TrendEmotionTimingStrategy
         }
         
         selected_strategy_name = st.selectbox(
@@ -164,6 +170,14 @@ def page_single_backtest():
             with col3:
                 overbought = st.slider("超买阈值", 60, 80, 70)
             strategy = RSIStrategy(period=period, oversold=oversold, overbought=overbought)
+        
+        elif selected_strategy_name == "趋势-情绪-时机策略":
+            col1, col2 = st.columns(2)
+            with col1:
+                trend_threshold = st.slider("趋势评分阈值", 0.2, 0.5, 0.33, 0.01)
+            with col2:
+                timing_threshold = st.slider("时机指标阈值", 0.5, 2.0, 1.0, 0.1)
+            strategy = TrendEmotionTimingStrategy(trend_threshold=trend_threshold, timing_threshold=timing_threshold)
         
         # 普通回测按钮
         if st.button("🚀 开始回测", type="primary", key="single_backtest_btn"):
@@ -320,6 +334,24 @@ def page_single_backtest():
                 param_ranges['overbought'] = list(range(overbought_min, overbought_max + 1, overbought_step))
             
             strategy_class = RSIStrategy
+        
+        elif selected_strategy_name == "趋势-情绪-时机策略":
+            col1, col2 = st.columns(2)
+            with col1:
+                st.write("趋势评分阈值")
+                trend_min = st.number_input("最小值", 0.20, 0.50, 0.25, 0.01, key="trend_min")
+                trend_max = st.number_input("最大值", 0.20, 0.50, 0.40, 0.01, key="trend_max")
+                trend_step = st.number_input("步长", 0.01, 0.10, 0.05, 0.01, key="trend_step")
+                param_ranges['trend_threshold'] = [round(x, 2) for x in np.arange(trend_min, trend_max + trend_step, trend_step)]
+            
+            with col2:
+                st.write("时机指标阈值")
+                timing_min = st.number_input("最小值", 0.5, 2.0, 0.8, 0.1, key="timing_min")
+                timing_max = st.number_input("最大值", 0.5, 2.0, 1.5, 0.1, key="timing_max")
+                timing_step = st.number_input("步长", 0.1, 0.5, 0.2, 0.1, key="timing_step")
+                param_ranges['timing_threshold'] = [round(x, 1) for x in np.arange(timing_min, timing_max + timing_step, timing_step)]
+            
+            strategy_class = TrendEmotionTimingStrategy
         
         # 显示将要测试的组合数
         total_combinations = 1
@@ -506,7 +538,10 @@ def page_batch_backtest():
     """批量回测对比页面"""
     st.header("🔄 批量回测对比")
     
-    data_loader = DataLoader()
+    # 获取当前选择的时间级别
+    time_level = st.session_state.get('time_level', 'day')
+    
+    data_loader = DataLoader(time_level=time_level)
     stocks = data_loader.get_available_stocks()
     
     if not stocks:
@@ -534,7 +569,7 @@ def page_batch_backtest():
     
     with col2:
         st.subheader("选择策略")
-        strategy_options = ["双均线策略", "MACD策略", "RSI策略"]
+        strategy_options = ["双均线策略", "MACD策略", "RSI策略", "趋势-情绪-时机策略"]
         selected_strategy_names = st.multiselect(
             "选择要回测的策略（可多选）",
             options=strategy_options,
@@ -607,6 +642,8 @@ def page_batch_backtest():
                 strategies.append(MACDStrategy())
             elif name == "RSI策略":
                 strategies.append(RSIStrategy())
+            elif name == "趋势-情绪-时机策略":
+                strategies.append(TrendEmotionTimingStrategy())
         
         # 进度条
         progress_bar = st.progress(0)
@@ -665,6 +702,8 @@ def page_batch_backtest():
                 elif isinstance(strategy_obj, MACDStrategy):
                     strategy_params = strategy_obj.get_parameters()
                 elif isinstance(strategy_obj, RSIStrategy):
+                    strategy_params = strategy_obj.get_parameters()
+                elif isinstance(strategy_obj, TrendEmotionTimingStrategy):
                     strategy_params = strategy_obj.get_parameters()
                 
                 # 回测配置
@@ -793,7 +832,10 @@ def page_rotation_backtest():
     """轮动策略回测页面"""
     st.header("🔄 轮动策略回测")
     
-    data_loader = DataLoader()
+    # 获取当前选择的时间级别
+    time_level = st.session_state.get('time_level', 'day')
+    
+    data_loader = DataLoader(time_level=time_level)
     stocks = data_loader.get_available_stocks()
     
     if not stocks:
@@ -1211,6 +1253,49 @@ def main():
     
     # 侧边栏选择功能
     st.sidebar.title("📊 功能选择")
+    
+    # 数据级别选择
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("⏰ 数据级别")
+    
+    # 初始化临时的DataLoader来获取可用时间级别
+    temp_loader = DataLoader()
+    available_levels = temp_loader.get_available_time_levels()
+    
+    # 时间级别映射（用于显示友好名称）
+    level_map = {
+        'day': '日线',
+        'min60': '60分钟',
+        'min30': '30分钟',
+        'min15': '15分钟',
+        'min5': '5分钟'
+    }
+    
+    # 生成选项（显示友好名称，但value是实际的级别标识）
+    level_options = {level_map.get(level, level): level for level in available_levels}
+    
+    if level_options:
+        selected_level_display = st.sidebar.radio(
+            "选择数据时间级别",
+            options=list(level_options.keys()),
+            index=0,
+            key="time_level_selector"
+        )
+        selected_time_level = level_options[selected_level_display]
+    else:
+        st.sidebar.error("未找到任何数据文件")
+        selected_time_level = 'day'
+    
+    # 将时间级别存储到session_state
+    if 'time_level' not in st.session_state or st.session_state.get('time_level') != selected_time_level:
+        st.session_state['time_level'] = selected_time_level
+        # 清空之前的结果，因为数据级别改变了
+        for key in ['single_results', 'batch_results', 'rotation_results']:
+            if key in st.session_state:
+                del st.session_state[key]
+    
+    st.sidebar.markdown("---")
+    
     page = st.sidebar.radio(
         "请选择功能模块",
         ["📊 单标的回测", "🔄 批量回测对比", "🔁 轮动策略", "📚 回测历史", "🔍 寻参历史"],
