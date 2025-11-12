@@ -22,6 +22,7 @@ from history_manager import BacktestHistoryManager
 from page_history import page_backtest_history
 from optimization_manager import OptimizationHistoryManager
 from page_optimization import page_optimization_history
+from page_multi_timeframe import page_multi_timeframe_backtest
 from parameter_optimization import (
     generate_param_combinations,
     run_single_optimization,
@@ -1298,7 +1299,7 @@ def main():
     
     page = st.sidebar.radio(
         "请选择功能模块",
-        ["📊 单标的回测", "🔄 批量回测对比", "🔁 轮动策略", "📚 回测历史", "🔍 寻参历史"],
+        ["📊 单标的回测", "🔄 批量回测对比", "🔁 轮动策略", "🔀 多周期策略", "📚 回测历史", "🔍 寻参历史"],
         index=0
     )
     
@@ -1311,6 +1312,8 @@ def main():
         page_batch_backtest()
     elif page == "🔁 轮动策略":
         page_rotation_backtest()
+    elif page == "🔀 多周期策略":
+        page_multi_timeframe_backtest()
     elif page == "📚 回测历史":
         page_backtest_history()
     elif page == "🔍 寻参历史":

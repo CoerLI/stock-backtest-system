@@ -1,7 +1,8 @@
 """趋势-情绪-时机交易策略"""
-from strategies import BaseStrategy
+from ..base_strategy import BaseStrategy
 import numpy as np
 import pandas as pd
+from typing import Optional, Dict
 from sklearn.linear_model import LinearRegression
 import inspect
 
@@ -194,7 +195,7 @@ class TrendEmotionTimingStrategy(BaseStrategy):
         df['timing_indicator'] = df['anchored_trend_score'] - df['emotion_index']
         return df
     
-    def generate_signals(self, data: pd.DataFrame) -> np.ndarray:
+    def generate_signals(self, data: pd.DataFrame, multi_timeframe_data: Optional[Dict[str, pd.DataFrame]] = None) -> np.ndarray:
         """
         生成交易信号
         

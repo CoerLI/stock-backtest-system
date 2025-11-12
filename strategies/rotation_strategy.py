@@ -20,6 +20,7 @@ class RotationStrategy(ABC):
             top_n: 持仓数量
         """
         self.strategy_name = strategy_name
+        self.name = strategy_name  # 添加name属性作为别名，保持兼容性
         self.lookback_period = lookback_period
         self.top_n = top_n
         self.multi_data = None  # 将在运行时被设置为包含所有标的数据的字典

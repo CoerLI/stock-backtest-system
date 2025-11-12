@@ -3,7 +3,7 @@
 """
 import pandas as pd
 import os
-from typing import List, Tuple
+from typing import List, Tuple, Dict
 
 
 class DataLoader:
@@ -128,3 +128,31 @@ class DataLoader:
         end = pd.to_datetime(end_date)
         
         return df[(df.index >= start) & (df.index <= end)]
+    
+    def load_multi_timeframe_data(self, stock_code: str, timeframes: List[str]) -> Dict[str, pd.DataFrame]:
+        """
+        加载多个时间周期的数据
+        
+        Args:
+            stock_code: 股票代码
+            timeframes: 时间周期列表，如 ['day', 'min60']
+            
+        Returns:
+            {timeframe: DataFrame} 字典
+        """
+        result = {}
+        
+        for tf in timeframes:
+            # 临时切换时间级别
+            original_level = self.time_level
+            self.time_level = tf
+            
+            try:
+                result[tf] = self.load_data(stock_code)
+            except ValueError as e:
+                raise ValueError(f"加载 {tf} 周期数据失败: {str(e)}")
+            finally:
+                # 恢复原时间级别
+                self.time_level = original_level
+        
+        return result

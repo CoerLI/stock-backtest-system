@@ -3,14 +3,15 @@
 """
 import pandas as pd
 import numpy as np
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 from datetime import datetime
 
 
 class BacktestEngine:
     """回测引擎"""
     
-    def __init__(self, data: pd.DataFrame, initial_capital: float = 100000.0, commission: float = 0.0003):
+    def __init__(self, data: pd.DataFrame, initial_capital: float = 100000.0, 
+                 commission: float = 0.0003, multi_timeframe_data: Optional[Dict] = None):
         """
         初始化回测引擎
         
@@ -18,10 +19,12 @@ class BacktestEngine:
             data: 包含OHLCV数据的DataFrame
             initial_capital: 初始资金
             commission: 手续费率
+            multi_timeframe_data: 多周期数据字典 {timeframe: DataFrame}
         """
         self.data = data.copy()
         self.initial_capital = initial_capital
         self.commission = commission
+        self.multi_timeframe_data = multi_timeframe_data or {}
         self.current_capital = initial_capital
         self.positions = 0  # 当前持仓数量
         self.trades = []  # 交易记录
@@ -34,8 +37,8 @@ class BacktestEngine:
         Args:
             strategy: 策略对象，需要实现generate_signals方法
         """
-        # 生成交易信号
-        signals = strategy.generate_signals(self.data)
+        # 生成交易信号，传递多周期数据
+        signals = strategy.generate_signals(self.data, self.multi_timeframe_data)
         
         # 重置状态
         self.current_capital = self.initial_capital

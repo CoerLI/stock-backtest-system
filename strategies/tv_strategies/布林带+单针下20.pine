@@ -1,0 +1,121 @@
+//@version=5
+strategy("布林带+单针下20", overlay=true)
+
+// --- 1. 定义指标参数 ---
+
+// 布林带参数 (用于日线计算)
+bbLength = input.int(20, title="BB 周期 (日线)", minval=1)
+bbMult = input.float(2.0, title="BB 乘数 (日线)", minval=0.001)
+
+// 自定义震荡指标参数 (用于 1 小时计算)
+n1 = input.int(14, title="震荡指标短期N1 (H1)", minval=1)
+n2 = input.int(28, title="震荡指标长期N2 (H1)", minval=1)
+
+// 斜率周期参数
+slopeLength = input.int(5, title="中轨斜率周期 (日线 N)", minval=1) 
+
+
+// --- 2. 多周期计算布林带 (使用 request.security 获取日线数据) ---
+
+// 定义获取日线数据的函数
+get_daily_bb(src, length, mult) =>
+    [d_basis, d_dev] = request.security(syminfo.tickerid, "D", [ta.sma(src, length), ta.stdev(src, length)]) 
+    d_upper = d_basis + mult * d_dev
+    d_lower = d_basis - mult * d_dev
+    [d_basis, d_upper, d_lower]
+
+// 获取日线布林带的值
+[daily_basis, daily_upper, daily_lower] = get_daily_bb(close, bbLength, bbMult)
+
+// --- 4. 交易条件定义 (此处提前计算，用于绘制颜色) ---
+
+// 日线布林带方向向上：当前日线中轨高于 N 周期前的日线中轨
+bb_up_trend = daily_basis > daily_basis[slopeLength]
+
+// 日线布林带方向向下：当前日线中轨低于 N 周期前的日线中轨
+bb_down_trend = daily_basis < daily_basis[slopeLength]
+
+// 定义中轨颜色: 向上 -> 红色 (Red), 向下 -> 绿色 (Green), 平盘 -> 灰色 (Gray)
+basis_color = bb_up_trend ? color.red : bb_down_trend ? color.green : color.gray
+
+// 绘制日线布林带 (主图)
+plot(daily_upper, "Daily Upper Band", color=#2962FF, linewidth=2)
+plot(daily_basis, "Daily Basis", color=basis_color, linewidth=2)
+plot(daily_lower, "Daily Lower Band", color=#2962FF, linewidth=2)
+
+
+// --- 3. 计算 1 小时自定义震荡指标 (默认 H1) ---
+
+// 短期震荡指标: 100 * (C - LLV(L, N1)) / (HHV(C, N1) - LLV(L, N1))
+llvL_N1 = ta.lowest(low, n1)
+hhvC_N1 = ta.highest(close, n1)
+range_N1 = hhvC_N1 - llvL_N1
+shortTerm = range_N1 != 0 ? 100 * (close - llvL_N1) / range_N1 : 0.0
+
+// 长期震荡指标
+llvL_N2 = ta.lowest(low, n2)
+hhvC_N2 = ta.highest(close, n2)
+range_N2 = hhvC_N2 - llvL_N2
+longTerm = range_N2 != 0 ? 100 * (close - llvL_N2) / range_N2 : 0.0
+
+
+// --- 4. 交易条件定义 (续) ---
+
+// ********* 优化点: 震荡指标从超卖区反转向上 (从下方上穿 20) *********
+// 震荡指标从下方上穿 20
+// osc_cross_up_20 = ta.cross(shortTerm, 20)
+osc_cross_up_20 = shortTerm[1]<= 20 and shortTerm > 20
+// *******************************************************************
+
+// 买入条件：日线布林带方向向上 且 1 小时震荡指标短期线从下方上穿 20
+longCondition = bb_up_trend and osc_cross_up_20
+
+// 卖出/平仓条件 (原卖出信号，现改为平多仓)：日线布林带方向向下
+exitCondition = bb_down_trend
+
+// 止损条件 (收盘价低于日线布林带下轨)
+stopLossCondition = close < daily_lower
+
+// --- 5. 执行交易和止损逻辑 ---
+
+// 买入 (Long Entry)
+if longCondition
+    // 开多头仓位。
+    strategy.entry("Long", strategy.long, comment="D-BBUp & H1-OSC-CrossUp-20")
+
+// 平仓 (Exit Long)
+// 只有在持有多头仓位时，且满足平仓条件时执行
+if strategy.position_size > 0 and exitCondition
+    strategy.close("Long", comment="Exit: D-BB Down")
+
+// 止损 (Stop Loss)
+// 止损优先级通常高于平仓条件
+if strategy.position_size > 0 and stopLossCondition
+    strategy.close("Long", comment="StopLoss: Close < Daily LowerBB")
+
+
+// --- 6. 背景色标识买入区域 ---
+buyZoneColor = color.new(color.lime, 80) // 80 是透明度，数值越小越不透明
+bgcolor(shortTerm < 20 ? buyZoneColor : na, title="Buy Zone")
+
+
+
+// 计算唐奇安通道
+dc_length = input.int(60, minval = 1, title="唐奇安通道长度")
+dc_offset = input.int(0, "唐奇安通道偏移量")
+dc_lower = ta.lowest(dc_length)
+dc_upper = ta.highest(dc_length)
+dc_basis = math.avg(dc_upper, dc_lower)
+// plot(dc_basis, "唐奇安中轨", color = #FF6D00, offset = offset, display = display.none)
+
+// --- 优化部分：唐奇安通道颜色根据布林带差值决定 ---
+
+dc_range = dc_upper - dc_lower
+
+// 根据条件选择唐奇安通道的颜色
+dc_size = input.float(0.9, title="唐奇安通道和布林带比值", minval=0.3, step=1.0)
+// dc_line_color = low_baiss ? color.white : color.rgb(255, 251, 41, 60)
+
+// 绘制唐奇安通道上下轨，并根据条件改变颜色
+dc_u = plot(dc_upper, "唐奇安上轨", color = color.white, offset = 0)
+dc_l = plot(dc_lower, "唐奇安下轨", color = color.white, offset = 0)
